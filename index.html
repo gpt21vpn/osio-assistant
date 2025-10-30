@@ -1,54 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <title>OSIO Voice Assistant</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body {
-      margin: 0;
-      background: #0b0e13;
-      color: #fff;
-      font-family: "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-    }
-    header {
-      padding: 12px 20px;
-      background: rgba(255,255,255,0.05);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      letter-spacing: .03em;
-    }
-    .badge {
-      background: #00aaff;
-      color: #fff;
-      border-radius: 12px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    iframe {
-      border: none;
-      width: 100%;
-      flex: 1;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSIO Voice Assistant</title>
+    <style>
+        /* Стиль для фона, чтобы страница не была просто белой */
+        body {
+            background-color: #121212; /* Темный фон */
+            font-family: sans-serif;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <span>OSIO SmartHome · Voice Assistant</span>
-    <span class="badge">online</span>
-  </header>
-  <iframe
-    src="https://voicyfy.ru/widget?assistantId=0359c157-9ab3-4639-b41b-e448ba12c04e"
-    title="OSIO Voice Assistant"
-    allow="microphone; clipboard-read; clipboard-write">
-  </iframe>
-</body>
-</html>
 
-па
+    <div class="container">
+        <h1>Голосовой ассистент OSIO</h1>
+        <p>Активируйте ассистента, нажав на иконку в углу экрана.</p>
+    </div>
+
+    <script>
+        (function() {
+            var script = document.createElement('script');
+            script.src = 'https://voicyfy.ru/static/widget.js';
+            script.dataset.assistantId = '0359c157-9ab3-4639-b41b-e448ba12c04e';
+            script.dataset.server = 'https://voicyfy.ru';
+            script.dataset.position = 'bottom-right'; // Можешь поменять на 'bottom-left', 'top-right' и т.д.
+            script.async = true;
+            document.head.appendChild(script);
+        })();
+    </script>
+    </body>
+</html>
